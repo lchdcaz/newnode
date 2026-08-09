@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <link href="note.css" rel="stylesheet" />
+    <title>记账网页</title>
+    <script src="note.js" defer></script>
+</head>
+<body>
+    <header>
+    </header>
+<form id="form">
+        <div>
+            <label for="type">种类（必填）</label>
+            <select name="type" id="type">
+                <option value="" selected>--请选择--</option>
+                <option value="eat">吃饭</option>
+                <option value="shoping">购物</option>
+                <option value="amusement">娱乐</option>
+                <option value="other">其他</option>
+            </select>
+        </div>
+        <div>
+            <label for="amount">金额（必填）</label>
+            <input type="number" step="0.01" placeholder="输入金额" id="amount" name="amount" required />
+        </div>
+        <div>
+            <label for="time">时间（必填）</label>
+            <input type="datetime-local" id="time" name="time" max="9999-12-31T24:00" required />
+        </div>
+        <div>
+            <label for="text">备注（选填）</label>
+            <input type="text" id="text" name="text" />
+        </div>
+        <button type="submit" id="submit">提交</button>
+        <button type="reset" id="reset">重置</button>
+        <button type="button" id="button">分析</button>
+        <button type="delete" id="button_delete">删除（多笔或单笔）记录</button>
+    </form>
+    <div class = "user_use"></div>
+</body>
+</html>
