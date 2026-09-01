@@ -2,6 +2,8 @@ const express = require('express');
 const app = express();
 const db = require("./db.js");
 const db_rel_use = require('./db_use.js');
+const cors = require('cors');
+app.use(cors());
 app.use(express.json());
 app.use((req, res, next) => {
     console.log(`收到請求：${req.method} ${req.url}`);
@@ -105,14 +107,34 @@ catch(err){
     }
 });
 
-app.delete('/api/expenses',(req,res) => {
+app.get('/api/expenses/serach',(req,res) => {
     try{
-        let s_d = db_rel_use.sd();
-        res.json({succress:true,data:s_d});
+        let s_s = db_rel_use.serach();
+        let s_sa = s_s.all();
+        res.json({success:true,data:s_sa});
     }
     catch(e){
         console.error("查询失败",e);
         res.status(500).json({success:false,message:'服务器错误'});
+    }
+})
+
+app.delete('/api/expenses/del',(req,res) => {
+    try{
+        let s_d = req.body.id;
+        const result = db_rel_use.db_d();
+        result.run(s_d);
+        res.status(200).json({
+            success:true,
+            message:"成功"
+        });
+    }
+    catch(e){
+        console.error("失败",e);
+        res.status(500).json({
+            success:false,
+            message:"服务器错误"
+        })
     }
 })
 

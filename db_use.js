@@ -8,10 +8,10 @@ class db_use{
         return db.prepare(`INSERT INTO user_data (amount, text, time, type)VALUES (?,?,?,?)`);
     }
     serach(){
-        return db.prepare('SELECT id, amount, text, time, type FROM user_data ORDER BY time DESC');
+        return db.prepare('SELECT id, amount, text, time, type FROM user_data ORDER BY id');
     }
-    s_d(){
-        return db.prepare('SELECT id, amount, text, time, type FROM user_data ORDER BY time DESC LIMIT 50');
+    db_d(){
+        return db.prepare('DELETE FROM user_data WHERE id = ?');
     }
 }
 

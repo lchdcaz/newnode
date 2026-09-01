@@ -2,7 +2,10 @@
 let form = document.getElementById("form");
 let button = document.getElementById("button");
 const div = document.getElementsByClassName("user_use");
-const delete_button = document.getElementById("button_delete");
+const serach_button = document.getElementById("button_serach");
+const ser = document.getElementsByClassName("serach");
+const del_button = document.getElementById("del");
+const id_amu = document.getElementById("id_amu");
 form.addEventListener("submit", (e) =>{
     e.preventDefault();
 
@@ -65,14 +68,40 @@ document.getElementById("time").addEventListener("input",(e) =>{
     }
 });
 
-delete_button.addEventListener("click",req_data_sd);
-async function req_data_sd () {
+serach_button.addEventListener("click",req_data_ser);
+async function req_data_ser () {
     try{
-        const req = await fetch('/api/expenses');
+        const req = await fetch('/api/expenses/serach');
         const json_change = await req.json();
         console.log(json_change);
+        ser[0].innerHTML = "";
+        const ul = document.createElement('ul');
+        div[0].appendChild(ul);
+        json_change.data.map(({id,amount,text,time,type},index) =>{
+            const li = document.createElement('li');
+            li.textContent = `id:${id},金额:${amount},备注:${text},时间:${time},类型:${type}`;
+            ul.appendChild(li);
+        })
     }
     catch(e){
-        console.error("无法接收，格式或输出问题");
+        console.error("无法接收，格式或输出问题",e);
+    }
+}
+
+del_button.addEventListener("click",req_data_del);
+async function req_data_del () {
+    try{
+        const id_rel = id_amu.value;
+        const req = await fetch('/api/expenses/del',{
+            method:'delete',
+            headers:{
+            'Content-Type':'application/json'
+            },
+            body: JSON.stringify({id: id_rel})
+        });
+        alert(`删除成功${req}`);
+    }
+    catch(e){
+        alert(`无法删除，请重试`);
     }
 }
