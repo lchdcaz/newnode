@@ -10,7 +10,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(express.static('public'));
+//app.use(express.static('public'));
 app.post('/api/expenses', (req, res) => {
     try{
         let {amount, text, time, type} = req.body;
@@ -43,13 +43,13 @@ app.get('/api/expenses',(req,res) => {
             let process_type = rows.map(item => item.type);
             let e = 0, s = 0, a = 0, o = 0;
             for(let i=0; i < process_type.length; i++){
-                if(process_type[i] === "eat"){
+                if(process_type[i] === "吃饭"){
                     e++;
                 }
-                else if(process_type[i] === "shoping"){
+                else if(process_type[i] === "购物"){
                     s++;
                 }
-                else if(process_type[i] === "amusement"){
+                else if(process_type[i] === "娱乐"){
                     a++;
                 }
                 else{
@@ -62,10 +62,10 @@ app.get('/api/expenses',(req,res) => {
             let amu = type_sum[2] / (process_type.length) * 100;
             let other = type_sum[3] / (process_type.length) * 100;
             let pt = {
-                eat : eat,
-                shop : shop,
-                amu : amu,
-                other : other
+                "吃饭" : eat.toFixed(1),
+                "购物" : shop.toFixed(1),
+                "娱乐" : amu.toFixed(1),
+                "其他" : other.toFixed(1)
             };
             /*  初写
             let process_type = rows.map(item => item.type);
@@ -122,6 +122,7 @@ app.get('/api/expenses/serach',(req,res) => {
 app.delete('/api/expenses/del',(req,res) => {
     try{
         let s_d = req.body.id;
+        console.log(typeof(s_d),s_d)
         const result = db_rel_use.db_d();
         result.run(s_d);
         res.status(200).json({
